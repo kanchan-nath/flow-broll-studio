@@ -1,0 +1,17 @@
+{
+  "name": "flow-broll-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx BRoll8 out/final.mp4",
+    "still": "remotion still src/index.jsx BRoll8"
+  },
+  "dependencies": {
+    "@remotion/cli": "latest",
+    "@remotion/google-fonts": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "latest"
+  }
+}
