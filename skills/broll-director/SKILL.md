@@ -1,0 +1,1 @@
+/Users/kanchannath/Coding/video-studio/skills/broll-director/SKILL.md
