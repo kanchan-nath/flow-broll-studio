@@ -1,0 +1,1 @@
+/Users/kanchannath/Coding/video-studio/skills/sfx-bgm-architect/SKILL.md
