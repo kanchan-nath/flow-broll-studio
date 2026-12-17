@@ -73,18 +73,18 @@ export const Batch_Timeline_1_SilenceCut_2_10 = () => {
   const gridOpacity = 0.25 + 0.45 * stageEnter;
   const leafOpacity = 0.02 + 0.068 * stageEnter;
 
-  // 0.6s–0.9s: Card 1 (back card in stack) slides cleanly into (-26, +20)
+  // 0.6s–0.9s: Card 1 (back card in stack) slides cleanly into (-34, +24)
   const card1P = easeOutQuart(clamp01((t - 0.6) / 0.3));
   const card1Opacity = clamp01((t - 0.6) / 0.1);
-  const card1X = -26 - 58 * (1 - card1P);
-  const card1Y = 20 + 36 * (1 - card1P);
+  const card1X = -34 - 58 * (1 - card1P);
+  const card1Y = 24 + 36 * (1 - card1P);
   const card1Scale = 0.92 + 0.08 * card1P;
 
-  // 0.85s–1.20s: Card 2 (front card in stack) slides cleanly into (+16, -14), primary pop at 1.2s
+  // 0.85s–1.20s: Card 2 (front card in stack) slides cleanly into (+20, -16), primary pop at 1.2s
   const card2P = easeOutQuart(clamp01((t - 0.85) / 0.35));
   const card2Opacity = clamp01((t - 0.85) / 0.1);
-  const card2X = 16 + 64 * (1 - card2P);
-  const card2Y = -14 - 46 * (1 - card2P);
+  const card2X = 20 + 64 * (1 - card2P);
+  const card2Y = -16 - 46 * (1 - card2P);
   const card2Scale = 0.93 + 0.07 * card2P;
 
   // Primary pop at 1.20s: crisp glossy sheen sweep & subtle monochrome ring highlight (no overshoot)
@@ -112,9 +112,9 @@ export const Batch_Timeline_1_SilenceCut_2_10 = () => {
   const ghostPeelP = easeOutCubic(clamp01((t - 1.05) / 0.32));
   const ghostFadeIn = clamp01((t - 1.05) / 0.12);
   const ghostDissolveOut = 1 - easeOutCubic(clamp01((t - 1.4) / 0.16));
-  const ghostOpacity = t >= 1.4 ? 0.44 * ghostDissolveOut : 0.44 * ghostFadeIn;
-  const ghostX = 16 + 64 * ghostPeelP;
-  const ghostY = -14 - 46 * ghostPeelP;
+  const ghostOpacity = t >= 1.4 ? 0.52 * ghostDissolveOut : 0.52 * ghostFadeIn;
+  const ghostX = 20 + 105 * ghostPeelP;
+  const ghostY = -16 - 72 * ghostPeelP;
 
   // Small '0' badge pops cleanly at top-right corner of top card (1.58s–1.92s, no overshoot)
   const badgeP = easeOutQuart(clamp01((t - 1.58) / 0.28));
@@ -348,80 +348,6 @@ export const Batch_Timeline_1_SilenceCut_2_10 = () => {
           </div>
         </div>
 
-        {/* Ghost duplicate card that peels out and dissolves into dots at 1.4s */}
-        {ghostOpacity > 0.005 && (
-          <div
-            style={{
-              position: "absolute",
-              left: 30,
-              top: 32,
-              width: 380,
-              height: 236,
-              borderRadius: 26,
-              opacity: ghostOpacity,
-              transform: `translate(${ghostX.toFixed(2)}px, ${ghostY.toFixed(
-                2
-              )}px)`,
-              background:
-                "linear-gradient(142deg, rgba(64,64,64,0.45) 0%, rgba(34,34,34,0.38) 100%)",
-              border: "2px dashed rgba(34,34,34,0.65)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxSizing: "border-box",
-            }}
-          >
-            <svg width="64" height="64" viewBox="0 0 24 24">
-              <path d={CONTENT_COPY_PATH} fill="#222222" opacity="0.55" />
-            </svg>
-          </div>
-        )}
-
-        {/* Dissolve dot cloud emitted at 1.4s from the ghost card's position */}
-        {t >= 1.4 && t <= 2.1 && (
-          <div
-            style={{
-              position: "absolute",
-              left: 30 + 80,
-              top: 32 - 60,
-              width: 380,
-              height: 236,
-              pointerEvents: "none",
-            }}
-          >
-            {DISSOLVE_DOTS.map((dot) => {
-              const localT = t - 1.4 - dot.delaySec;
-              if (localT < 0) return null;
-              const p = easeOutCubic(clamp01(localT / 0.45));
-              const dotFadeIn = clamp01(localT / 0.05);
-              const dotFadeOut = 1 - easeOutCubic(clamp01((localT - 0.08) / 0.36));
-              const op = 0.85 * dotFadeIn * dotFadeOut;
-              if (op <= 0.005) return null;
-
-              const x = dot.baseX + dot.driftX * p;
-              const y = dot.baseY + dot.driftY * p;
-              const size = dot.size * (1 - 0.72 * p);
-
-              return (
-                <div
-                  key={dot.id}
-                  style={{
-                    position: "absolute",
-                    left: x,
-                    top: y,
-                    width: size,
-                    height: size,
-                    borderRadius: "50%",
-                    backgroundColor: dot.id % 2 === 0 ? "#222222" : "#555555",
-                    opacity: op,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                />
-              );
-            })}
-          </div>
-        )}
-
         {/* Card 2 (front glossy monochrome #222222 card, primary pop at 1.2s) */}
         <div
           style={{
@@ -601,6 +527,80 @@ export const Batch_Timeline_1_SilenceCut_2_10 = () => {
             </span>
           </div>
         </div>
+
+        {/* Ghost duplicate card that peels out above Card 2 and dissolves into dots at 1.4s */}
+        {ghostOpacity > 0.005 && (
+          <div
+            style={{
+              position: "absolute",
+              left: 30,
+              top: 32,
+              width: 380,
+              height: 236,
+              borderRadius: 26,
+              opacity: ghostOpacity,
+              transform: `translate(${ghostX.toFixed(2)}px, ${ghostY.toFixed(
+                2
+              )}px)`,
+              background:
+                "linear-gradient(142deg, rgba(64,64,64,0.42) 0%, rgba(34,34,34,0.34) 100%)",
+              border: "2px dashed rgba(34,34,34,0.72)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxSizing: "border-box",
+            }}
+          >
+            <svg width="64" height="64" viewBox="0 0 24 24">
+              <path d={CONTENT_COPY_PATH} fill="#222222" opacity="0.65" />
+            </svg>
+          </div>
+        )}
+
+        {/* Dissolve dot cloud emitted at 1.4s from the ghost card's position (above Card 2) */}
+        {t >= 1.4 && t <= 2.1 && (
+          <div
+            style={{
+              position: "absolute",
+              left: 30 + 125,
+              top: 32 - 88,
+              width: 380,
+              height: 236,
+              pointerEvents: "none",
+            }}
+          >
+            {DISSOLVE_DOTS.map((dot) => {
+              const localT = t - 1.4 - dot.delaySec;
+              if (localT < 0) return null;
+              const p = easeOutCubic(clamp01(localT / 0.48));
+              const dotFadeIn = clamp01(localT / 0.04);
+              const dotFadeOut = 1 - easeOutCubic(clamp01((localT - 0.14) / 0.34));
+              const op = 0.92 * dotFadeIn * dotFadeOut;
+              if (op <= 0.005) return null;
+
+              const x = dot.baseX + dot.driftX * p;
+              const y = dot.baseY + dot.driftY * p;
+              const size = (dot.size + 1.5) * (1 - 0.72 * p);
+
+              return (
+                <div
+                  key={dot.id}
+                  style={{
+                    position: "absolute",
+                    left: x,
+                    top: y,
+                    width: size,
+                    height: size,
+                    borderRadius: "50%",
+                    backgroundColor: dot.id % 2 === 0 ? "#222222" : "#444444",
+                    opacity: op,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* LOCKED TYPOGRAPHY & COLOR: "Zero Duplicates" at (50%, 82%), 250ms word stagger */}
