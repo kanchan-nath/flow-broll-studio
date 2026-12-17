@@ -3,16 +3,25 @@
 
 import argparse
 import json
+import subprocess
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
+
+
+def _curl_get(url: str) -> str:
+    res = subprocess.run(
+        ["curl", "-fsSL", url],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return res.stdout
 
 
 def search_icons(query: str, limit: int = 5) -> list[str]:
     url = f"https://api.iconify.design/search?query={urllib.parse.quote(query)}&limit={limit}"
-    with urllib.request.urlopen(url, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    data = json.loads(_curl_get(url))
     return data.get("icons", [])
 
 
@@ -22,8 +31,7 @@ def download_svg(icon_id: str, out_path: Path) -> Path:
     prefix, name = icon_id.split(":", 1)
     url = f"https://api.iconify.design/{prefix}/{name}.svg"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(url, timeout=15) as resp:
-        svg = resp.read().decode("utf-8")
+    svg = _curl_get(url)
     out_path.write_text(svg, encoding="utf-8")
     return out_path
 
