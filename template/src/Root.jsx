@@ -6,10 +6,19 @@ import { BRoll3 } from "./BRoll3";
 import { BRoll4 } from "./BRoll4";
 import { BRoll8 } from "./BRoll8";
 import { BRollTestIconify } from "./BRollTestIconify";
+import { Batch_Timeline_1_SilenceCut_2_1 } from "./Batch_Timeline_1_SilenceCut_2_1";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="Batch_Timeline_1_SilenceCut_2_1"
+        component={Batch_Timeline_1_SilenceCut_2_1}
+        durationInFrames={90}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="BRoll1"
         component={BRoll1}
