@@ -24,11 +24,11 @@ const STAR_PATH =
 
 // Composition geometry inside safe bounds x 8%-92% (153.6..1766.4), y 8%-92% (86.4..993.6)
 const CENTER_X = 960;
-const CENTER_Y = 525;
-const OUTER_FAINT_RADIUS = 372;
-const RING_RADIUS = 228;
+const CENTER_Y = 475;
+const OUTER_FAINT_RADIUS = 365;
+const RING_RADIUS = 225;
 const RING_STROKE = 26;
-const STAR_ORBIT_RADIUS = 308;
+const STAR_ORBIT_RADIUS = 304;
 
 // 5 stars arranged around upper rim of counter ring; star 3 pops at 1.6s (frame 96)
 const STARS = [
@@ -349,7 +349,7 @@ export const Batch_Timeline_1_SilenceCut_2_7 = () => {
         style={{
           position: "absolute",
           left: CENTER_X,
-          top: 855,
+          top: 902,
           transform: `translate(-50%, calc(-50% + ${((1 - reviewsP) * 20).toFixed(2)}px))`,
           fontFamily: interFamily,
           fontWeight: 500,
