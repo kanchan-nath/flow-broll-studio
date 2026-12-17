@@ -38,22 +38,22 @@ const easeOutCubic = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
  */
 const StorefrontWithTap = ({ dripProgress, isSettled }) => {
   // Droplet falls smoothly during active window, settles cleanly at spout tip for static hold
-  const dropY = isSettled ? 0 : interpolate(dripProgress, [0, 0.25, 1], [0, 4, 88]);
+  const dropY = isSettled ? 0 : interpolate(dripProgress, [0, 0.25, 1], [0, 4, 86]);
   const dropScale = isSettled
-    ? 0.82
+    ? 0.88
     : interpolate(dripProgress, [0, 0.22, 0.85, 1], [0.45, 1.0, 0.95, 0.65]);
   const dropOpacity = isSettled
-    ? 0.92
+    ? 0.95
     : interpolate(dripProgress, [0, 0.12, 0.88, 1], [0.2, 1, 1, 0]);
 
   return (
     <svg
-      width="336"
-      height="336"
+      width="376"
+      height="376"
       viewBox="0 0 280 280"
       style={{
         overflow: "visible",
-        filter: "drop-shadow(0px 12px 24px rgba(0, 0, 0, 0.25))",
+        filter: "drop-shadow(0px 12px 24px rgba(0, 0, 0, 0.24))",
       }}
     >
       <defs>
@@ -158,10 +158,10 @@ const StorefrontWithTap = ({ dripProgress, isSettled }) => {
       {/* Specular highlight edge along top of awning */}
       <line x1="52" y1="88" x2="208" y2="88" stroke="rgba(255,255,255,0.55)" strokeWidth="2.5" />
 
-      {/* Dripping Tap mounted on the awning (scaled mdi:faucet path) */}
-      <g transform="translate(152, 74) scale(3.55)">
-        {/* Mounting flange on awning */}
-        <rect x="3.4" y="6.5" width="3.2" height="12.5" rx="1" fill="#8C5911" />
+      {/* Dripping Tap mounted cleanly on the right edge of the awning (scaled mdi:faucet path) */}
+      <g transform="translate(174, 58) scale(3.15)">
+        {/* Compact brass collar mounted onto the awning */}
+        <rect x="4.5" y="10.2" width="5.2" height="4.2" rx="1" fill="#8C5911" />
         {/* mdi:faucet exact solid path rendered with 2.5D brass gradient */}
         <path
           d="M19 14v2h-3v-1.72zm0-1c0-1.1-1-2-2.2-2H10v-1H5v11h5v-7.09zM5 9h5V7l5.36-1.79a.932.932 0 1 0-.61-1.76L5 7z"
@@ -180,7 +180,7 @@ const StorefrontWithTap = ({ dripProgress, isSettled }) => {
 
       {/* Animated Water Droplet dripping from tap spout (exact mdi:water-drop path) */}
       <g
-        transform={`translate(201, ${126 + dropY}) scale(${1.35 * dropScale})`}
+        transform={`translate(216, ${108 + dropY}) scale(${1.35 * dropScale})`}
         opacity={dropOpacity}
       >
         <path
@@ -305,7 +305,7 @@ export const Batch_Timeline_1_SilenceCut_2_1 = () => {
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse 90% 85% at 22% 18%, rgba(255,255,255,0.42) 0%, rgba(216,216,216,0.0) 58%, rgba(165,165,165,0.24) 100%)",
+            "radial-gradient(circle at 24% 20%, rgba(255,255,255,0.28) 0%, rgba(216,216,216,0.0) 68%)",
           opacity: studioLightOpacity,
           pointerEvents: "none",
         }}
