@@ -34,35 +34,35 @@ const ICON_PATHS = {
     "M12 3a3 3 0 0 0-3 3c0 3 5 7-3 7a2 2 0 0 0-2 2v2h16v-2a2 2 0 0 0-2-2c-8 0-3-4-3-7c0-2-1.34-3-3-3M6 19v2h12v-2z",
 };
 
-// Thin dark sweeping arc lines framing the carousel inside safe bounds (8%-92%)
+// Thin dark sweeping arc lines framing the carousel cleanly inside safe bounds (8%-92%)
 const SWEEP_ARCS = [
   {
     id: "arc-top",
-    d: "M 230 355 A 770 430 0 0 1 1680 315",
-    length: 1520,
+    d: "M 210 385 A 790 420 0 0 1 1690 340",
+    length: 1580,
     stroke: "#2C2A2A",
     width: 2.0,
-    opacity: 0.42,
+    opacity: 0.44,
     start: 0,
     end: 16,
   },
   {
-    id: "arc-mid",
-    d: "M 290 615 A 680 340 0 0 1 1630 615",
-    length: 1460,
-    stroke: "#3C3A3A",
-    width: 1.5,
-    opacity: 0.3,
+    id: "arc-left-sweep",
+    d: "M 185 690 A 560 440 0 0 1 680 185",
+    length: 840,
+    stroke: "#383535",
+    width: 1.6,
+    opacity: 0.34,
     start: 2,
     end: 17,
   },
   {
-    id: "arc-orbit",
-    d: "M 420 492 A 540 165 0 1 0 1500 492",
-    length: 1200,
-    stroke: "#222222",
+    id: "arc-right-sweep",
+    d: "M 1290 805 A 620 420 0 0 0 1720 410",
+    length: 760,
+    stroke: "#262424",
     width: 1.75,
-    opacity: 0.34,
+    opacity: 0.36,
     start: 4,
     end: 18,
   },
@@ -71,7 +71,7 @@ const SWEEP_ARCS = [
 // Deterministic halftone dot field behind the carousel ring around (50%, 48%)
 const HALFTONE_DOTS = (() => {
   const dots = [];
-  const cols = 25;
+  const cols = 29;
   const rows = 15;
   const spacingX = 36;
   const spacingY = 30;
@@ -85,12 +85,12 @@ const HALFTONE_DOTS = (() => {
       const dy = (r - cy) / (rows * 0.48);
       const dist = Math.sqrt(dx * dx + dy * dy);
       if (dist <= 1.02) {
-        const radius = Math.max(1.2, 5.2 * (1 - dist * 0.78));
-        const alpha = Math.max(0.08, 0.32 * (1 - dist * 0.72));
+        const radius = Math.max(1.5, 6.2 * (1 - dist * 0.74));
+        const alpha = Math.max(0.10, 0.38 * (1 - dist * 0.70));
         dots.push({
           key: `${r}-${c}`,
           x: 960 + (c - cx) * spacingX + offsetX - spacingX * 0.25,
-          y: 506 + (r - cy) * spacingY,
+          y: 492 + (r - cy) * spacingY,
           r: radius,
           alpha,
         });
@@ -100,12 +100,12 @@ const HALFTONE_DOTS = (() => {
   return dots;
 })();
 
-// Five identical grayscale envelope cut-outs on the ring
+// Five identical grayscale envelope cut-outs on the ring around (50%, 48%)
 const ENVELOPE_COUNT = 5;
 const RING_CX = 960; // 50% of 1920
-const RING_CY = 518; // 48% of 1080
-const RING_RX = 345; // Keeps envelopes well within x 8%-92% (153..1766)
-const RING_RY = 104; // Keeps envelopes well above typography at y=82% (885)
+const RING_CY = 492; // ~45.6%-48% center so front envelope stays well above y=82% text
+const RING_RX = 420; // Wide clean ring keeping all 5 envelopes separated and inside x 8%-92%
+const RING_RY = 135; // Clean 3D depth separation with zero card overlap
 
 /**
  * Tactile grayscale paper-cut envelope prop built from fetched mdi:email silhouette,
@@ -265,13 +265,13 @@ export const Batch_Timeline_1_SilenceCut_2_6 = () => {
 
   // Carousel rotation timeline:
   // Phase A (frames 18-52): rotates +72 deg (2*PI/5) so Envelope 0 lands at front center (PI/2) before 1.8s stamp
-  // Phase B (frames 70-128): rotates +52 deg so stamped Envelope 0 advances gracefully right-front while next envelope enters center-left, settling cleanly by 4.4s (frame 132)
+  // Phase B (frames 70-128): rotates +72 deg (2*PI/5) so stamped Envelope 0 advances symmetrically to front-left while fresh Envelope 4 takes front-center, zero overlap
   const rotPhaseA = interpolate(frame, [18, 52], [0, (2 * Math.PI) / 5], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: easeInOutCubic,
   });
-  const rotPhaseB = interpolate(frame, [70, 128], [0, 0.88], {
+  const rotPhaseB = interpolate(frame, [70, 128], [0, (2 * Math.PI) / 5], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: easeInOutCubic,
@@ -529,13 +529,13 @@ export const Batch_Timeline_1_SilenceCut_2_6 = () => {
           </div>
         ))}
 
-        {/* 3D Grayscale Stamper Prop descending onto front envelope at 1.8s (frame 54) */}
+        {/* 3D Grayscale Stamper Prop descending onto front envelope stamp target at 1.8s (frame 54) */}
         {stamperPresent && (
           <div
             style={{
               position: "absolute",
-              left: RING_CX + 58,
-              top: RING_CY + RING_RY - 62 - stamperLift,
+              left: RING_CX + 63,
+              top: RING_CY + RING_RY - 14 - stamperLift,
               transform: "translate(-50%, -50%)",
               opacity: stamperOpacity,
               pointerEvents: "none",
@@ -551,12 +551,17 @@ export const Batch_Timeline_1_SilenceCut_2_6 = () => {
                   x2="85%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#5C5959" />
-                  <stop offset="55%" stopColor="#2B2929" />
+                  <stop offset="0%" stopColor="#6B6868" />
+                  <stop offset="55%" stopColor="#2E2C2C" />
                   <stop offset="100%" stopColor="#141414" />
                 </linearGradient>
               </defs>
-              <path fill="url(#stamperGrad)" d={ICON_PATHS.stamper} />
+              <path
+                fill="url(#stamperGrad)"
+                stroke="rgba(255,255,255,0.55)"
+                strokeWidth="0.45"
+                d={ICON_PATHS.stamper}
+              />
             </svg>
           </div>
         )}
