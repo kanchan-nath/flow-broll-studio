@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { BRoll1 } from "./BRoll1";
+import { BRollDemo1 } from "./BRollDemo1";
 import { BRoll2 } from "./BRoll2";
 import { BRoll3 } from "./BRoll3";
 import { BRoll4 } from "./BRoll4";
