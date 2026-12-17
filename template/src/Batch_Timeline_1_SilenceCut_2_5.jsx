@@ -26,13 +26,14 @@ const easeOutBack5 = (t) => {
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
 
+const BASE_Y = 272;
+
 const BARS = [
   {
     id: "bar-1",
-    x: 56,
-    height: 84,
+    x: 78,
+    height: 92,
     startFrame: 18,
-    topColor: "#7AD0D7",
     frontTop: "#5BB8C0",
     frontBot: "#4FA8B0",
     sideColor: "#3A838A",
@@ -40,10 +41,9 @@ const BARS = [
   },
   {
     id: "bar-2",
-    x: 182,
-    height: 124,
+    x: 214,
+    height: 136,
     startFrame: 21,
-    topColor: "#9E89DE",
     frontTop: "#856DCE",
     frontBot: "#7860C0",
     sideColor: "#584299",
@@ -51,10 +51,9 @@ const BARS = [
   },
   {
     id: "bar-3",
-    x: 308,
-    height: 166,
+    x: 350,
+    height: 182,
     startFrame: 24,
-    topColor: "#ED92B0",
     frontTop: "#E0799B",
     frontBot: "#D86C90",
     sideColor: "#AE4D6D",
@@ -62,10 +61,9 @@ const BARS = [
   },
   {
     id: "bar-4",
-    x: 434,
-    height: 208,
+    x: 486,
+    height: 228,
     startFrame: 27,
-    topColor: "#F5B864",
     frontTop: "#E49C3C",
     frontBot: "#D84830",
     sideColor: "#AC3320",
@@ -79,11 +77,12 @@ const CHIPS = [
   { label: "Queue", topPct: "64%", startFrame: 51, isPrimary: false },
 ];
 
-// Cubic Bezier trend line sweeping across all 4 bars; exact length ~ 468px
-const TREND_PATH = "M 44 154 C 180 134, 330 88, 476 22";
-const TREND_LENGTH = 468;
-// Tangent at t=1: (476 - 330, 22 - 88) = (146, -66) -> -24.33 deg
-const ARROW_ANGLE_DEG = (Math.atan2(-66, 146) * 180) / Math.PI;
+// Cubic Bezier trend line gliding cleanly ~28px above all 4 bar bevels
+// Bar tops (with 10px bevel): Bar1~170, Bar2~126, Bar3~80, Bar4~34
+const TREND_PATH = "M 64 146 C 220 124, 395 72, 578 8";
+const TREND_LENGTH = 535;
+// Tangent at t=1: (578 - 395, 8 - 72) = (183, -64) -> -19.28 deg
+const ARROW_ANGLE_DEG = (Math.atan2(-64, 183) * 180) / Math.PI;
 
 export const Batch_Timeline_1_SilenceCut_2_5 = () => {
   const frame = useCurrentFrame();
@@ -113,8 +112,8 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
     extrapolateRight: "clamp",
   });
 
-  // Subtle glossy sheen sweep over Bar 4 at frames 58-68, settled by frame 70 (< 2.4s hold)
-  const sheenX = interpolate(frame, [58, 69], [-40, 120], {
+  // Subtle glossy sheen sweep over Bar 4 at frames 58-69, settled before 2.4s (frame 72) hold
+  const sheenX = interpolate(frame, [58, 69], [-40, 130], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -185,16 +184,16 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
           position: "absolute",
           left: "48%",
           top: "32%",
-          width: 560,
-          height: 280,
+          width: 660,
+          height: 300,
           transform: "translate(-50%, -50%)",
           pointerEvents: "none",
         }}
       >
         <svg
-          width="560"
-          height="280"
-          viewBox="0 0 560 280"
+          width="660"
+          height="300"
+          viewBox="0 0 660 300"
           style={{ overflow: "visible" }}
         >
           <defs>
@@ -216,16 +215,16 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
               <stop offset="100%" stopColor="#24009C" />
             </linearGradient>
             <clipPath id="bar4Clip">
-              <rect x={434} y={248 - 208} width={66} height={208} rx={7} />
+              <rect x={486} y={BASE_Y - 228} width={78} height={228} rx={7} />
             </clipPath>
           </defs>
 
-          {/* Baseline shelf shadow under bars (appears smoothly at 0.6s) */}
+          {/* Baseline shelf line under bars (appears smoothly at 0.6s) */}
           <line
-            x1="38"
-            y1="250"
-            x2="528"
-            y2="250"
+            x1="52"
+            y1={BASE_Y + 2}
+            x2="604"
+            y2={BASE_Y + 2}
             stroke="#AFAFAF"
             strokeWidth="2"
             strokeLinecap="round"
@@ -252,11 +251,10 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
             );
 
             const curH = Math.max(0.1, bar.height * spring);
-            const baseY = 248;
-            const topY = baseY - curH;
-            const w = 66;
-            const depthX = 11;
-            const depthY = -9;
+            const topY = BASE_Y - curH;
+            const w = 78;
+            const depthX = 12;
+            const depthY = -10;
 
             return (
               <g
@@ -270,7 +268,7 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
                 <polygon
                   points={`${bar.x + w},${topY + 4} ${bar.x + w + depthX},${
                     topY + 4 + depthY
-                  } ${bar.x + w + depthX},${baseY + depthY} ${bar.x + w},${baseY}`}
+                  } ${bar.x + w + depthX},${BASE_Y + depthY} ${bar.x + w},${BASE_Y}`}
                   fill={bar.sideColor}
                 />
                 {/* 2.5D top bevel face catching top-left key light */}
@@ -286,25 +284,25 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
                   y={topY}
                   width={w}
                   height={curH}
-                  rx={6}
+                  rx={7}
                   fill={`url(#${bar.id}-grad)`}
                 />
                 {/* Glossy top-left key light specular edge highlight */}
                 <rect
-                  x={bar.x + 4}
-                  y={topY + 4}
-                  width={6}
-                  height={Math.max(0, curH - 10)}
-                  rx={3}
+                  x={bar.x + 5}
+                  y={topY + 5}
+                  width={7}
+                  height={Math.max(0, curH - 12)}
+                  rx={3.5}
                   fill="rgba(255, 255, 255, 0.28)"
                 />
                 <line
-                  x1={bar.x + 5}
+                  x1={bar.x + 6}
                   y1={topY + 1.5}
-                  x2={bar.x + w - 5}
+                  x2={bar.x + w - 6}
                   y2={topY + 1.5}
-                  stroke="rgba(255, 255, 255, 0.62)"
-                  strokeWidth="2"
+                  stroke="rgba(255, 255, 255, 0.65)"
+                  strokeWidth="2.2"
                   strokeLinecap="round"
                 />
               </g>
@@ -315,9 +313,9 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
           {sheenOpacity > 0 && (
             <g clipPath="url(#bar4Clip)" opacity={sheenOpacity}>
               <polygon
-                points={`${434 + sheenX},30 ${458 + sheenX},30 ${
-                  416 + sheenX
-                },255 ${392 + sheenX},255`}
+                points={`${486 + sheenX},30 ${512 + sheenX},30 ${
+                  468 + sheenX
+                },280 ${442 + sheenX},280`}
                 fill="rgba(255,255,255,0.65)"
               />
             </g>
@@ -334,7 +332,7 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
                 d={TREND_PATH}
                 fill="none"
                 stroke="url(#trendGrad)"
-                strokeWidth="7.5"
+                strokeWidth="8"
                 strokeLinecap="round"
                 strokeDasharray={TREND_LENGTH}
                 strokeDashoffset={trendDashOffset}
@@ -343,25 +341,25 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
               <path
                 d={TREND_PATH}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.42)"
-                strokeWidth="2"
+                stroke="rgba(255, 255, 255, 0.44)"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeDasharray={TREND_LENGTH}
                 strokeDashoffset={trendDashOffset}
-                transform="translate(-1, -1.8)"
+                transform="translate(-1, -2)"
               />
 
               {/* Crisp geometric arrowhead aligned to exact curve tangent */}
               <g
-                transform={`translate(476, 22) rotate(${ARROW_ANGLE_DEG.toFixed(
+                transform={`translate(578, 8) rotate(${ARROW_ANGLE_DEG.toFixed(
                   2
                 )}) scale(${arrowScale.toFixed(4)})`}
                 opacity={arrowOpacity}
               >
                 <path
-                  d="M -6 -12 L 22 0 L -6 12 L 1 0 Z"
+                  d="M -6 -13 L 24 0 L -6 13 L 1 0 Z"
                   fill="#24009C"
-                  stroke="rgba(255,255,255,0.55)"
+                  stroke="rgba(255,255,255,0.58)"
                   strokeWidth="1"
                   strokeLinejoin="round"
                 />
@@ -373,7 +371,7 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
 
       {/* Three Keyword Chips in Dashed Selection Boxes at y=50%, 57%, 64% */}
       {CHIPS.map((chip) => {
-        // Chip container pop: 0.9 -> 1.0 over 200ms (6 frames) with slight primary pop emphasis
+        // Chip container pop: 0.9 -> 1.0 over 200ms (6 frames)
         const popRaw = interpolate(
           frame,
           [chip.startFrame, chip.startFrame + 6],
@@ -455,9 +453,9 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
               {/* Isolated 2.5D Glossy Keyword Chip */}
               <div
                 style={{
-                  minWidth: 248,
+                  minWidth: 276,
                   height: 50,
-                  padding: "0 36px",
+                  padding: "0 40px",
                   borderRadius: 11,
                   background:
                     "linear-gradient(155deg, #FFFFFF 0%, #F4F4F9 60%, #E5E4F0 100%)",
@@ -473,7 +471,7 @@ export const Batch_Timeline_1_SilenceCut_2_5 = () => {
                   style={{
                     fontFamily: poppinsFamily,
                     fontWeight: 700,
-                    fontSize: 31,
+                    fontSize: 33,
                     lineHeight: 1.05,
                     letterSpacing: "-0.01em",
                     color: "#24009C",
