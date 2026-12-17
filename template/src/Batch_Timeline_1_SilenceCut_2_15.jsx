@@ -84,9 +84,9 @@ export const Batch_Timeline_1_SilenceCut_2_15 = () => {
 
   // As the blank grid-sheet card lands at 1.2s, the briefcase yields & dims (card beats the bills)
   const beatP = heroProgress(t, 1.2, 0.38);
-  const briefcaseBeatScale = 1 - 0.13 * beatP;
-  const briefcaseBeatX = -54 * beatP;
-  const briefcaseBeatDim = 1 - 0.38 * beatP;
+  const briefcaseBeatScale = 1 - 0.12 * beatP;
+  const briefcaseBeatX = -52 * beatP;
+  const briefcaseBeatDim = 1 - 0.30 * beatP;
 
   // 1.6s PRIMARY POP: crisp bell-shaped impulse settling cleanly by ~1.96s
   const popUp = heroProgress(t, 1.6, 0.12);
@@ -444,7 +444,7 @@ export const Batch_Timeline_1_SilenceCut_2_15 = () => {
               height="226"
               rx="22"
               fill="url(#trayOuter15)"
-              stroke="#535B6C"
+              stroke="#677185"
               strokeWidth="3.5"
             />
             {/* Deep recessed tray interior */}
@@ -455,7 +455,7 @@ export const Batch_Timeline_1_SilenceCut_2_15 = () => {
               height="182"
               rx="14"
               fill="#090B0E"
-              stroke="rgba(255,255,255,0.12)"
+              stroke="rgba(255,255,255,0.16)"
               strokeWidth="2"
             />
 
@@ -526,21 +526,11 @@ export const Batch_Timeline_1_SilenceCut_2_15 = () => {
                   stroke="rgba(15, 23, 42, 0.25)"
                   strokeWidth="1.5"
                 />
-                {/* Subtle red/dark seal dot on strap (no extra text) */}
+                {/* Subtle seal dot on strap */}
                 <circle cx="76" cy="48" r="10" fill="#1D553A" opacity="0.9" />
                 <circle cx="76" cy="48" r="5" fill="#95E4B8" />
               </g>
             ))}
-
-            {/* Foreground fanned solid cash-multiple accent crest */}
-            <g transform="translate(242, 326) scale(3.8)" opacity="0.92">
-              <path
-                d={MDI_PATHS.cashMultiple}
-                fill="#7FE0AE"
-                stroke="#0B1F15"
-                strokeWidth="0.6"
-              />
-            </g>
 
             {/* Front briefcase metallic latches */}
             <rect
