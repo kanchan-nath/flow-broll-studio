@@ -82,14 +82,14 @@ export const Batch_Timeline_1_SilenceCut_2_4 = () => {
   let magX = -290;
   let magY = 55;
   if (frame <= 46) {
-    magX = interpolate(magSeg1, [0, 1], [-290, -170]);
-    magY = interpolate(magSeg1, [0, 1], [55, -20]);
+    magX = interpolate(magSeg1, [0, 1], [-290, -163]);
+    magY = interpolate(magSeg1, [0, 1], [55, -8]);
   } else if (frame <= 66) {
-    magX = interpolate(magSeg2, [0, 1], [-170, 220]);
-    magY = interpolate(magSeg2, [0, 1], [-20, 95]);
+    magX = interpolate(magSeg2, [0, 1], [-163, 242]);
+    magY = interpolate(magSeg2, [0, 1], [-8, 132]);
   } else {
-    magX = interpolate(magSeg3, [0, 1], [220, 265]);
-    magY = interpolate(magSeg3, [0, 1], [95, 78]);
+    magX = interpolate(magSeg3, [0, 1], [242, 242]);
+    magY = interpolate(magSeg3, [0, 1], [132, 132]);
   }
 
   // Two small #C8202A defect circles: primary pop at 1.6s (frame 48), secondary at 2.2s (frame 66)
