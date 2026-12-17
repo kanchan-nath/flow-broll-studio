@@ -37,16 +37,16 @@ import { Batch7_10_DmTemplateReplies } from "./Batch7_10_DmTemplateReplies";
 export const RemotionRoot = () => {
   return (
     <>
-      <Composition id="Batch7-01" component={Batch7_01_100Applications} durationInFrames={90} fps={30} width={1920} height={1080} />
-      <Composition id="Batch7-02" component={Batch7_02_95Ignored} durationInFrames={75} fps={25} width={1920} height={1080} />
-      <Composition id="Batch7-03" component={Batch7_03_AssignmentDone} durationInFrames={90} fps={30} width={1920} height={1080} />
-      <Composition id="Batch7-04" component={Batch7_04_StillGhosted} durationInFrames={75} fps={25} width={1920} height={1080} />
-      <Composition id="Batch7-05" component={Batch7_05_StopPlatforms} durationInFrames={90} fps={30} width={1920} height={1080} />
-      <Composition id="Batch7-06" component={Batch7_06_LinkedInColdDms} durationInFrames={75} fps={25} width={1920} height={1080} />
-      <Composition id="Batch7-07" component={Batch7_07_RecruiterNaukri} durationInFrames={90} fps={30} width={1920} height={1080} />
-      <Composition id="Batch7-08" component={Batch7_08_UnstopIndeedEmail} durationInFrames={75} fps={25} width={1920} height={1080} />
-      <Composition id="Batch7-09" component={Batch7_09_GetShortlisted} durationInFrames={90} fps={30} width={1920} height={1080} />
-      <Composition id="Batch7-10" component={Batch7_10_DmTemplateReplies} durationInFrames={75} fps={25} width={1920} height={1080} />
+      <Composition id="Batch7-01" component={Batch7_01_100Applications} durationInFrames={90} fps={30} width={1080} height={1920} />
+      <Composition id="Batch7-02" component={Batch7_02_95Ignored} durationInFrames={75} fps={25} width={1080} height={1920} />
+      <Composition id="Batch7-03" component={Batch7_03_AssignmentDone} durationInFrames={90} fps={30} width={1080} height={1920} />
+      <Composition id="Batch7-04" component={Batch7_04_StillGhosted} durationInFrames={75} fps={25} width={1080} height={1920} />
+      <Composition id="Batch7-05" component={Batch7_05_StopPlatforms} durationInFrames={90} fps={30} width={1080} height={1920} />
+      <Composition id="Batch7-06" component={Batch7_06_LinkedInColdDms} durationInFrames={75} fps={25} width={1080} height={1920} />
+      <Composition id="Batch7-07" component={Batch7_07_RecruiterNaukri} durationInFrames={90} fps={30} width={1080} height={1920} />
+      <Composition id="Batch7-08" component={Batch7_08_UnstopIndeedEmail} durationInFrames={75} fps={25} width={1080} height={1920} />
+      <Composition id="Batch7-09" component={Batch7_09_GetShortlisted} durationInFrames={90} fps={30} width={1080} height={1920} />
+      <Composition id="Batch7-10" component={Batch7_10_DmTemplateReplies} durationInFrames={75} fps={25} width={1080} height={1920} />
       <Composition
         id="Batch-Timeline-1-SilenceCut-2-16"
         component={Batch_Timeline_1_SilenceCut_2_16}
