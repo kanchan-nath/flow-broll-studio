@@ -280,7 +280,7 @@ export const Batch_Timeline_1_SilenceCut_2_3 = () => {
                 )}px) scale(${popScale.toFixed(5)})`,
               }}
             >
-              <svg width={42} height={42} viewBox="0 0 24 24">
+              <svg width={46} height={46} viewBox="0 0 24 24">
                 <path fill={iconColor} d={ICON_PATHS[pill.key]} />
               </svg>
             </div>
