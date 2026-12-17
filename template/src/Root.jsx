@@ -21,7 +21,7 @@ export const RemotionRoot = () => {
   return (
     <>
       <Composition
-        id="Batch_Timeline_1_SilenceCut_2_10"
+        id="Batch-Timeline-1-SilenceCut-2-10"
         component={Batch_Timeline_1_SilenceCut_2_10}
         durationInFrames={90}
         fps={30}
