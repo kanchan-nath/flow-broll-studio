@@ -68,12 +68,7 @@ export const Batch_Timeline_1_SilenceCut_2_4 = () => {
     extrapolateRight: "clamp",
     easing: easeOutExpo,
   });
-  const magSeg2 = interpolate(frame, [48, 66], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: easeOutExpo,
-  });
-  const magSeg3 = interpolate(frame, [70, 90], [0, 1], {
+  const magSeg2 = interpolate(frame, [48, 74], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: easeOutExpo,
@@ -82,14 +77,11 @@ export const Batch_Timeline_1_SilenceCut_2_4 = () => {
   let magX = -290;
   let magY = 55;
   if (frame <= 46) {
-    magX = interpolate(magSeg1, [0, 1], [-290, -163]);
-    magY = interpolate(magSeg1, [0, 1], [55, -8]);
-  } else if (frame <= 66) {
-    magX = interpolate(magSeg2, [0, 1], [-163, 242]);
-    magY = interpolate(magSeg2, [0, 1], [-8, 132]);
+    magX = interpolate(magSeg1, [0, 1], [-290, -162]);
+    magY = interpolate(magSeg1, [0, 1], [55, -7]);
   } else {
-    magX = interpolate(magSeg3, [0, 1], [242, 242]);
-    magY = interpolate(magSeg3, [0, 1], [132, 132]);
+    magX = interpolate(magSeg2, [0, 1], [-162, 243]);
+    magY = interpolate(magSeg2, [0, 1], [-7, 133]);
   }
 
   // Two small #C8202A defect circles: primary pop at 1.6s (frame 48), secondary at 2.2s (frame 66)
@@ -494,7 +486,7 @@ export const Batch_Timeline_1_SilenceCut_2_4 = () => {
           filter: "drop-shadow(0 16px 26px rgba(10, 10, 10, 0.22))",
         }}
       >
-        <svg width="210" height="210" viewBox="0 0 24 24">
+        <svg width="224" height="224" viewBox="0 0 24 24">
           {/* Frosted paper-glass lens circle behind solid mdi:magnify frame */}
           <circle cx="9.5" cy="9.5" r="5.2" fill="rgba(255, 255, 255, 0.45)" />
           <path
