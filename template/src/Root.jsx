@@ -17,10 +17,19 @@ import { Batch_Timeline_1_SilenceCut_2_8 } from "./Batch_Timeline_1_SilenceCut_2
 import { Batch_Timeline_1_SilenceCut_2_9 } from "./Batch_Timeline_1_SilenceCut_2_9";
 import { Batch_Timeline_1_SilenceCut_2_10 } from "./Batch_Timeline_1_SilenceCut_2_10";
 import { Batch_Timeline_1_SilenceCut_2_11 } from "./Batch_Timeline_1_SilenceCut_2_11";
+import { Batch_Timeline_1_SilenceCut_2_12 } from "./Batch_Timeline_1_SilenceCut_2_12";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="Batch_Timeline_1_SilenceCut_2_12"
+        component={Batch_Timeline_1_SilenceCut_2_12}
+        durationInFrames={100}
+        fps={25}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="Batch-Timeline-1-SilenceCut-2-11"
         component={Batch_Timeline_1_SilenceCut_2_11}
