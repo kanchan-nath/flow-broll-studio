@@ -164,6 +164,14 @@ export const RemotionRoot = () => {
         height={1080}
       />
       <Composition
+        id="BRollDemo1"
+        component={BRollDemo1}
+        durationInFrames={90}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
         id="BRoll2"
         component={BRoll2}
         durationInFrames={75}
