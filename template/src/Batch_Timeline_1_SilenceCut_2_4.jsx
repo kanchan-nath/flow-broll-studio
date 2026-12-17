@@ -487,8 +487,8 @@ export const Batch_Timeline_1_SilenceCut_2_4 = () => {
         }}
       >
         <svg width="224" height="224" viewBox="0 0 24 24">
-          {/* Frosted paper-glass lens circle behind solid mdi:magnify frame */}
-          <circle cx="9.5" cy="9.5" r="5.2" fill="rgba(255, 255, 255, 0.45)" />
+          {/* Clear paper-glass lens circle behind solid mdi:magnify frame */}
+          <circle cx="9.5" cy="9.5" r="5.2" fill="rgba(255, 255, 255, 0.12)" />
           <path
             d="M6.4 7.6 A3.8 3.8 0 0 1 10.6 5.9"
             fill="none"
