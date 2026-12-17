@@ -25,12 +25,12 @@ const { fontFamily: playfairFamily } = loadPlayfair("italic", {
 const easeOutExpo = Easing.bezier(0.16, 1, 0.3, 1);
 
 const PILLS = [
-  { icon: "assets/icon_tooth.svg", filled: true, startFrame: 36, row: 0, col: 0 },
-  { icon: "assets/icon_wrench.svg", filled: false, startFrame: 66, row: 0, col: 1 },
-  { icon: "assets/icon_scissors.svg", filled: true, startFrame: 96, row: 0, col: 2 },
-  { icon: "assets/icon_bolt.svg", filled: false, startFrame: 126, row: 1, col: 0 },
-  { icon: "assets/icon_book.svg", filled: true, startFrame: 156, row: 1, col: 1 },
-  { icon: "assets/icon_laptop.svg", filled: false, startFrame: 186, row: 1, col: 2 },
+  { icon: "assets/icon_tooth_solid.svg", filled: true, startFrame: 36 },
+  { icon: "assets/icon_wrench_solid.svg", filled: false, startFrame: 66 },
+  { icon: "assets/icon_scissors_solid.svg", filled: true, startFrame: 96 },
+  { icon: "assets/icon_bolt_solid.svg", filled: false, startFrame: 126 },
+  { icon: "assets/icon_book_solid.svg", filled: true, startFrame: 156 },
+  { icon: "assets/icon_laptop_solid.svg", filled: false, startFrame: 186 },
 ];
 
 export const BRoll3 = () => {
@@ -64,14 +64,14 @@ export const BRoll3 = () => {
         overflow: "hidden",
       }}
     >
-      {/* Sound Design: ~71 BPM pulse + soft pops + airy whoosh */}
-      <Audio src={staticFile("audio/bgm_71bpm.wav")} volume={0.42} />
+      {/* Sound Design: Real CC0 Openverse 4s BGM + timed SFX */}
+      <Audio src={staticFile("audio/bgm_openverse_4s.wav")} volume={0.38} />
       <Sequence from={10} durationInFrames={24}>
-        <Audio src={staticFile("audio/airy_whoosh.wav")} volume={0.5} />
+        <Audio src={staticFile("audio/airy_whoosh.wav")} volume={0.48} />
       </Sequence>
       {PILLS.map((p) => (
         <Sequence key={p.icon} from={p.startFrame} durationInFrames={14}>
-          <Audio src={staticFile("audio/soft_pop.wav")} volume={0.7} />
+          <Audio src={staticFile("audio/soft_pop.wav")} volume={0.72} />
         </Sequence>
       ))}
 
@@ -85,7 +85,7 @@ export const BRoll3 = () => {
         <circle
           cx="960"
           cy="580"
-          r={320 * ringProgress}
+          r={340 * ringProgress}
           fill="none"
           stroke="#FCECEC"
           strokeWidth="2.5"
@@ -93,7 +93,7 @@ export const BRoll3 = () => {
         <circle
           cx="960"
           cy="580"
-          r={480 * ringProgress}
+          r={510 * ringProgress}
           fill="none"
           stroke="#FCECEC"
           strokeWidth="2"
@@ -108,7 +108,7 @@ export const BRoll3 = () => {
           top: "14%",
           transform: "translate(-50%, -50%)",
           display: "flex",
-          gap: 20,
+          gap: 22,
           alignItems: "baseline",
           whiteSpace: "nowrap",
         }}
@@ -126,7 +126,7 @@ export const BRoll3 = () => {
                 fontFamily: w.font,
                 fontStyle: w.italic ? "italic" : "normal",
                 fontWeight: 700,
-                fontSize: 82,
+                fontSize: 90,
                 color: w.color,
                 opacity: p,
                 filter: `blur(${(1 - p) * 14}px)`,
@@ -140,7 +140,7 @@ export const BRoll3 = () => {
         })}
       </div>
 
-      {/* 6 Pills Grid (inside safe bounds x 8%-92%, y 8%-92%) */}
+      {/* 6 Chunky Hero Pills Grid with Solid-Fill Icons (inside safe bounds x 8%-92%, y 8%-92%) */}
       <div
         style={{
           position: "absolute",
@@ -148,9 +148,9 @@ export const BRoll3 = () => {
           top: "56%",
           transform: `translate(-50%, -50%) scale(${gridPopScale})`,
           display: "grid",
-          gridTemplateColumns: "repeat(3, 240px)",
-          gridTemplateRows: "repeat(2, 58px)",
-          gap: "44px 48px",
+          gridTemplateColumns: "repeat(3, 380px)",
+          gridTemplateRows: "repeat(2, 168px)",
+          gap: "52px 56px",
         }}
       >
         {PILLS.map((pill) => {
@@ -168,11 +168,11 @@ export const BRoll3 = () => {
             <div
               key={pill.icon}
               style={{
-                width: 240,
-                height: 58,
+                width: 380,
+                height: 168,
                 borderRadius: 999,
                 backgroundColor: pill.filled ? "#FC545C" : "#FCFCFC",
-                border: pill.filled ? "none" : "1.5px solid #040404",
+                border: pill.filled ? "none" : "2.5px solid #040404",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -184,8 +184,8 @@ export const BRoll3 = () => {
               <Img
                 src={staticFile(pill.icon)}
                 style={{
-                  width: 30,
-                  height: 30,
+                  width: 86,
+                  height: 86,
                   filter: pill.filled ? "brightness(0) invert(1)" : "brightness(0)",
                 }}
               />
