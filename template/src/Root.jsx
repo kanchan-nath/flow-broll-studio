@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { BRoll1 } from "./BRoll1";
 import { BRoll2 } from "./BRoll2";
+import { BRoll3 } from "./BRoll3";
 import { BRoll8 } from "./BRoll8";
 import { BRollTestIconify } from "./BRollTestIconify";
 
@@ -21,6 +22,14 @@ export const RemotionRoot = () => {
         component={BRoll2}
         durationInFrames={75}
         fps={25}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="BRoll3"
+        component={BRoll3}
+        durationInFrames={240}
+        fps={60}
         width={1920}
         height={1080}
       />
