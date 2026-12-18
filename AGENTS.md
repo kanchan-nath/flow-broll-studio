@@ -25,3 +25,13 @@ This workspace (`/Users/kanchannath/Coding/flow-broll-studio`) is the self-conta
 2. **Asset Generator (`agents/02-asset-generator.md`)** generates 1–2 isolated hero props via cloud `image-generator` (on `#FFFFFF`, zero local GPU load), strips white background via `template/scripts/cutout_white_bg.py`, visually inspects the RGBA PNG, and synthesizes `$0` WAV stems via `template/scripts/synth_audio.py`.
 3. **Motion Builder (`agents/03-motion-builder.md`)** builds the composition in `template/src/` using `BlueprintStage`, `HeroProp`, and `KineticText`, attaches `<Audio>` + `<Sequence>` tracks, and renders key stills (`frames 15, 45, 70, 90, 140`).
 4. **Visual Critic (`agents/04-visual-critic.md`)** inspects the stills + `skills/video-use/helpers/timeline_view.py` + `ffprobe` + `ffmpeg -af ebur128`. Loops up to 3 fixes before delivering the final `.mp4` to `runs/<slug>/`.
+
+## Fast-Path: Chapter / Beat Transition Cards (No Nano Banana)
+When the prompt asks for **Chapter Transition** or **Beat Transition** cards (e.g., from `Chapter_Transition_Broll_Compiler.md`):
+1. **Skip `image-generator` (Nano Banana) and `cutout_white_bg.py`** — chapter cards use pure kinetic typography + `BlueprintStage`.
+2. **Use the pre-built `ChapterTransition` composition** in `template/src/ChapterTransition.jsx` (`1920x1080`, `30fps`, `75` frames / `2.5s`) via:
+   ```bash
+   cd template && npx remotion render src/index.jsx ChapterTransition ../runs/<slug>/chapters/<file>.mp4 --props='<JSON>'
+   ```
+3. **Audio:** `ChapterTransition` already mounts `airy_whoosh.wav`, `tactile_thump.wav`, `crisp_tick.wav`, `soft_pop.wav` (and `bgm_114bpm.wav` when `"includeBgm": true`). If `public/audio/` stems are ever missing, regenerate them with `python3 template/scripts/synth_audio.py`.
+4. **Verify:** Run `npx remotion still src/index.jsx ChapterTransition --frame=35` + `ffprobe` on rendered MP4s to confirm both H.264 video and AAC audio streams are present.
