@@ -7,6 +7,7 @@ import { BRoll3 } from "./BRoll3";
 import { BRoll4 } from "./BRoll4";
 import { BRoll8 } from "./BRoll8";
 import { BRollTestIconify } from "./BRollTestIconify";
+import { ChapterTransition } from "./ChapterTransition";
 import { Batch_Timeline_1_SilenceCut_2_1 } from "./Batch_Timeline_1_SilenceCut_2_1";
 import { Batch_Timeline_1_SilenceCut_2_2 } from "./Batch_Timeline_1_SilenceCut_2_2";
 import { Batch_Timeline_1_SilenceCut_2_3 } from "./Batch_Timeline_1_SilenceCut_2_3";
@@ -230,6 +231,23 @@ export const RemotionRoot = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="ChapterTransition"
+        component={ChapterTransition}
+        durationInFrames={75}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          chapterNumber: "03",
+          label: "CHAPTER 03",
+          title: "Clone & Edit",
+          subtitle: "Turning raw footage into a clean cut",
+          currentChapter: 3,
+          totalChapters: 5,
+          accentColor: "#FF4D2E",
+        }}
       />
     </>
   );
