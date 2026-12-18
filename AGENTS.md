@@ -33,5 +33,5 @@ When the prompt asks for **Chapter Transition** or **Beat Transition** cards (e.
    ```bash
    cd template && npx remotion render src/index.jsx ChapterTransition ../runs/<slug>/chapters/<file>.mp4 --props='<JSON>'
    ```
-3. **Audio:** `ChapterTransition` already mounts `airy_whoosh.wav`, `tactile_thump.wav`, `crisp_tick.wav`, `soft_pop.wav` (and `bgm_114bpm.wav` when `"includeBgm": true`). If `public/audio/` stems are ever missing, regenerate them with `python3 template/scripts/synth_audio.py`.
+3. **Audio (BGM + SFX Default):** Always include synchronized background music (BGM) alongside SFX on Chapter Transition clips unless the user explicitly asks for no BGM. Pass `"includeBgm": true` (mounts `public/audio/bgm_114bpm.wav` ducked under the SFX stems `airy_whoosh.wav`, `tactile_thump.wav`, `crisp_tick.wav`, `soft_pop.wav`), or attach a freshly fetched/generated beat-synced BGM track matched to the clip duration. If `public/audio/` stems are ever missing, regenerate them with `python3 template/scripts/synth_audio.py`.
 4. **Verify:** Run `npx remotion still src/index.jsx ChapterTransition --frame=35` + `ffprobe` on rendered MP4s to confirm both H.264 video and AAC audio streams are present.
