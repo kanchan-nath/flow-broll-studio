@@ -24,6 +24,7 @@ export const ChapterTransition = ({
   currentChapter = 3,
   totalChapters = 5,
   accentColor = '#FF4D2E',
+  includeBgm = false,
 }) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
@@ -99,6 +100,13 @@ export const ChapterTransition = ({
       }}
     >
       <BlueprintStage accent={accentColor}>
+        {/* Optional ducked BGM swell */}
+        {includeBgm ? (
+          <Sequence from={0} durationInFrames={durationInFrames}>
+            <Audio src={staticFile('audio/bgm_114bpm.wav')} volume={0.18} />
+          </Sequence>
+        ) : null}
+
         {/* SFX-only audio stems */}
         <Sequence from={0} durationInFrames={30}>
           <Audio src={staticFile('audio/airy_whoosh.wav')} volume={0.65} />
