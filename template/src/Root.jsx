@@ -247,6 +247,7 @@ export const RemotionRoot = () => {
           currentChapter: 3,
           totalChapters: 5,
           accentColor: "#FF4D2E",
+          includeBgm: false,
         }}
       />
     </>
