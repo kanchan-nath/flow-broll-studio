@@ -34,10 +34,40 @@ import { Batch7_07_RecruiterNaukri } from "./Batch7_07_RecruiterNaukri";
 import { Batch7_08_UnstopIndeedEmail } from "./Batch7_08_UnstopIndeedEmail";
 import { Batch7_09_GetShortlisted } from "./Batch7_09_GetShortlisted";
 import { Batch7_10_DmTemplateReplies } from "./Batch7_10_DmTemplateReplies";
+import { RemainingBRoll } from "./remaining/RemainingBRoll";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="RemainingBRoll"
+        component={RemainingBRoll}
+        durationInFrames={120}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          id: 101,
+          style: "Reel_Kinetic_Cream_Black",
+          variant: "M7",
+          duration: 4,
+          fps: 25,
+          headline: "CATEGORY 5: CREATORS",
+          accentWord: "CREATORS",
+          propKey: "profile_card",
+          popSec: 1.2,
+        }}
+        calculateMetadata={({ props }) => {
+          const fps = Number(props.fps || 30);
+          const duration = Number(props.duration || 4);
+          return {
+            durationInFrames: Math.round(duration * fps),
+            fps,
+            width: 1920,
+            height: 1080,
+          };
+        }}
+      />
       <Composition id="Batch7-01" component={Batch7_01_100Applications} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="Batch7-02" component={Batch7_02_95Ignored} durationInFrames={75} fps={25} width={1080} height={1920} />
       <Composition id="Batch7-03" component={Batch7_03_AssignmentDone} durationInFrames={90} fps={30} width={1080} height={1920} />
