@@ -35,6 +35,7 @@ import { Batch7_08_UnstopIndeedEmail } from "./Batch7_08_UnstopIndeedEmail";
 import { Batch7_09_GetShortlisted } from "./Batch7_09_GetShortlisted";
 import { Batch7_10_DmTemplateReplies } from "./Batch7_10_DmTemplateReplies";
 import { RemainingBRoll } from "./remaining/RemainingBRoll";
+import { StudeQShort } from "./StudeQShort";
 
 export const RemotionRoot = () => {
   return (
@@ -278,6 +279,50 @@ export const RemotionRoot = () => {
           totalChapters: 5,
           accentColor: "#FF4D2E",
           includeBgm: false,
+        }}
+      />
+      <Composition
+        id="StudeQShort"
+        component={StudeQShort}
+        durationInFrames={1350}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          durationSec: 45,
+          fps: 30,
+          theme: {
+            bg: "#0B0F19",
+            surface: "#111827",
+            primary: "#6366F1",
+            accent: "#D22836",
+            highlight: "#22D3EE",
+            text: "#F9FAFB",
+            muted: "#9CA3AF",
+            paper: "#F6F3EC",
+            paperInk: "#141414",
+          },
+          package: {
+            first_frame_text: "STOP REREADING",
+            beats: [
+              { start_sec: 0, end_sec: 4, visual_type: "FACECAM", on_screen: "STOP REREADING" },
+              { start_sec: 4, end_sec: 22, visual_type: "STOCK_AND_STAT", stat_big: "55%", on_screen: "Passive Study Trap" },
+              { start_sec: 22, end_sec: 38, visual_type: "KINETIC_CARD", on_screen: "Test Recall Daily" },
+              { start_sec: 38, end_sec: 45, visual_type: "STUDEQ_CTA", on_screen: "Try StudeQ Free" },
+            ],
+          },
+          stockFiles: [],
+          words: [],
+        }}
+        calculateMetadata={({ props }) => {
+          const fps = Number(props.fps || 30);
+          const durationSec = Number(props.durationSec || 45);
+          return {
+            durationInFrames: Math.max(30, Math.round(durationSec * fps)),
+            fps,
+            width: 1080,
+            height: 1920,
+          };
         }}
       />
     </>
