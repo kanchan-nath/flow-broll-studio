@@ -310,9 +310,9 @@ export const RemotionRoot = () => {
           package: {
             first_frame_text: "STOP REREADING",
             beats: [
-              { start_sec: 0, end_sec: 4, visual_type: "FACECAM", on_screen: "STOP REREADING" },
+              { start_sec: 0, end_sec: 4, visual_type: "HOOK_CARD", on_screen: "STOP REREADING" },
               { start_sec: 4, end_sec: 22, visual_type: "STOCK_AND_STAT", stat_big: "55%", on_screen: "Passive Study Trap" },
-              { start_sec: 22, end_sec: 38, visual_type: "KINETIC_CARD", on_screen: "Test Recall Daily" },
+              { start_sec: 22, end_sec: 38, visual_type: "KINETIC_CARD", stat_big: "2X", on_screen: "Test Recall Daily" },
               { start_sec: 38, end_sec: 45, visual_type: "STUDEQ_CTA", on_screen: "Try StudeQ Free" },
             ],
           },
