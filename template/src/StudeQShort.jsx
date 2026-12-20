@@ -47,7 +47,7 @@ export const STUDEQ_THEME = {
 const GridBackdrop = ({ isDark, theme }) => {
   const bg = isDark ? theme.inkHeading : theme.bg;
   const line = isDark ? "rgba(239,233,253,0.08)" : "rgba(28,25,38,0.06)";
-  const glow = isDark ? "rgba(124,58,237,0.22)" : "rgba(124,58,237,0.12)";
+  const glow = isDark ? "rgba(124,58,237,0.24)" : "rgba(124,58,237,0.14)";
   return (
     <AbsoluteFill style={{ backgroundColor: bg }}>
       <div
@@ -62,18 +62,18 @@ const GridBackdrop = ({ isDark, theme }) => {
         style={{
           position: "absolute",
           inset: 0,
-          background: `radial-gradient(circle at 50% 34%, ${glow}, transparent 62%)`,
+          background: `radial-gradient(circle at 50% 42%, ${glow}, transparent 65%)`,
         }}
       />
     </AbsoluteFill>
   );
 };
 
-const StockLayer = ({ src, opacity = 0.22 }) => {
+const StockLayer = ({ src, opacity = 0.4 }) => {
   const frame = useCurrentFrame();
   if (!src) return null;
   const isVideo = /\.(mp4|mov|webm)$/i.test(src);
-  const scale = interpolate(frame, [0, 300], [1.02, 1.12], {
+  const scale = interpolate(frame, [0, 300], [1.03, 1.14], {
     extrapolateRight: "clamp",
   });
   return (
@@ -114,7 +114,7 @@ const WordCaptions = ({ words, theme, isDark }) => {
         position: "absolute",
         left: 64,
         right: 64,
-        bottom: 350,
+        bottom: 340,
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
@@ -130,7 +130,7 @@ const WordCaptions = ({ words, theme, isDark }) => {
             style={{
               fontFamily: bodyFont,
               fontWeight: 800,
-              fontSize: isActive ? 62 : 54,
+              fontSize: isActive ? 64 : 56,
               lineHeight: 1.1,
               padding: "10px 20px",
               borderRadius: 16,
@@ -143,7 +143,7 @@ const WordCaptions = ({ words, theme, isDark }) => {
                   : theme.inkHeading,
               color: isActive ? "#FFFFFF" : isDark ? theme.inkHeading : "#FFFFFF",
               border: isActive ? `2px solid ${theme.butter}` : `2px solid ${theme.borderLavender}`,
-              boxShadow: "0 12px 30px rgba(28,25,38,0.24)",
+              boxShadow: "0 12px 30px rgba(28,25,38,0.28)",
               transform: isActive ? "scale(1.06)" : "scale(1)",
             }}
           >
@@ -159,7 +159,6 @@ export const StudeQShort = ({
   theme: rawTheme,
   package: pkg,
   voiceSrc,
-  facecamSrc,
   stockFiles = [],
   sfx = {},
   words = [],
@@ -168,9 +167,9 @@ export const StudeQShort = ({
   const { fps, durationInFrames } = useVideoConfig();
   const theme = { ...STUDEQ_THEME, ...(rawTheme || {}) };
   const beats = pkg?.beats || [
-    { start_sec: 0, end_sec: 4, visual_type: "FACECAM", on_screen: pkg?.first_frame_text || "STOP REREADING" },
+    { start_sec: 0, end_sec: 4, visual_type: "HOOK_CARD", on_screen: pkg?.first_frame_text || "STOP REREADING" },
     { start_sec: 4, end_sec: 22, visual_type: "STOCK_AND_STAT", stat_big: "55%", on_screen: "Passive Study Trap" },
-    { start_sec: 22, end_sec: 40, visual_type: "KINETIC_CARD", on_screen: "Test Recall Daily" },
+    { start_sec: 22, end_sec: 40, visual_type: "KINETIC_CARD", stat_big: "2X", on_screen: "Test Recall Daily" },
     { start_sec: 40, end_sec: 55, visual_type: "STUDEQ_CTA", on_screen: "Try StudeQ Free" },
   ];
 
@@ -180,7 +179,6 @@ export const StudeQShort = ({
     beats.findIndex((b) => currentSec >= b.start_sec && currentSec < b.end_sec)
   );
   const activeBeat = beats[activeBeatIdx] || beats[beats.length - 1];
-  // Alternate Warm Paper (#fbfaf6) and Dark Ink (#1c1926) Papercut polarity per beat
   const isDark = activeBeatIdx % 2 === 1;
   const stockSrc = stockFiles.length > 0 ? stockFiles[activeBeatIdx % stockFiles.length] : "";
 
@@ -193,7 +191,7 @@ export const StudeQShort = ({
   return (
     <AbsoluteFill style={{ fontFamily: bodyFont }}>
       <GridBackdrop isDark={isDark} theme={theme} />
-      <StockLayer src={stockSrc} opacity={isDark ? 0.28 : 0.16} />
+      <StockLayer src={stockSrc} opacity={isDark ? 0.44 : 0.34} />
 
       {/* Header Pill Bar */}
       <div
@@ -226,7 +224,7 @@ export const StudeQShort = ({
           style={{
             padding: "10px 20px",
             borderRadius: 999,
-            backgroundColor: isDark ? "rgba(255,255,255,0.1)" : theme.lavenderTint,
+            backgroundColor: isDark ? "rgba(28,25,38,0.72)" : theme.lavenderTint,
             border: `2px solid ${theme.borderLavender}`,
             color: isDark ? "#FFFFFF" : theme.primaryHover,
             fontWeight: 700,
@@ -237,11 +235,11 @@ export const StudeQShort = ({
         </div>
       </div>
 
-      {/* Main Academic Violet Studio Card */}
+      {/* Centered Faceless Hero Card + Stat */}
       <div
         style={{
           position: "absolute",
-          top: 250,
+          top: 420,
           left: 72,
           right: 72,
           display: "flex",
@@ -257,13 +255,13 @@ export const StudeQShort = ({
           <div
             style={{
               fontFamily: displayFont,
-              fontSize: 204,
+              fontSize: 220,
               fontWeight: 700,
               lineHeight: 0.95,
               color: isDark ? theme.butter : theme.primary,
               fontVariantNumeric: "tabular-nums",
-              marginBottom: 22,
-              textShadow: isDark ? "0 12px 36px rgba(124,58,237,0.45)" : "none",
+              marginBottom: 24,
+              textShadow: isDark ? "0 12px 36px rgba(124,58,237,0.55)" : "0 8px 24px rgba(255,255,255,0.8)",
             }}
           >
             {activeBeat.stat_big}
@@ -273,23 +271,23 @@ export const StudeQShort = ({
         <div
           style={{
             fontFamily: displayFont,
-            fontSize: 78,
+            fontSize: 84,
             fontWeight: 700,
             lineHeight: 1.08,
             color: theme.inkHeading,
             backgroundColor: theme.surface,
-            border: `3px solid ${isDark ? theme.borderLavender : theme.borderStrong || "#d9d2c2"}`,
-            borderBottom: `8px solid ${theme.primary}`,
+            border: `3px solid ${isDark ? theme.borderLavender : theme.borderSubtle}`,
+            borderBottom: `10px solid ${theme.primary}`,
             borderRadius: 28,
-            padding: "32px 38px",
-            boxShadow: "0 20px 50px rgba(28,25,38,0.18)",
+            padding: "36px 42px",
+            boxShadow: "0 24px 60px rgba(28,25,38,0.28)",
           }}
         >
           <span
             style={{
               backgroundColor: activeBeatIdx === 0 ? theme.butter : "transparent",
-              padding: activeBeatIdx === 0 ? "4px 12px" : 0,
-              borderRadius: 10,
+              padding: activeBeatIdx === 0 ? "4px 14px" : 0,
+              borderRadius: 12,
             }}
           >
             {activeBeat.on_screen || pkg?.first_frame_text || "STUDY SMARTER"}
@@ -297,36 +295,11 @@ export const StudeQShort = ({
         </div>
       </div>
 
-      {/* Founder Trust Facecam: Hero 0-4s, then Circular Corner PiP */}
-      {facecamSrc ? (
-        <div
-          style={{
-            position: "absolute",
-            right: currentSec < 4 ? "50%" : 54,
-            bottom: currentSec < 4 ? 610 : 120,
-            transform: currentSec < 4 ? "translateX(50%)" : "none",
-            width: currentSec < 4 ? 460 : 220,
-            height: currentSec < 4 ? 460 : 220,
-            borderRadius: currentSec < 4 ? 36 : 999,
-            overflow: "hidden",
-            border: `5px solid ${theme.primary}`,
-            boxShadow: "0 18px 44px rgba(28,25,38,0.38)",
-            zIndex: 25,
-          }}
-        >
-          <OffthreadVideo
-            src={staticFile(facecamSrc)}
-            muted
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-        </div>
-      ) : null}
-
       <WordCaptions words={words} theme={theme} isDark={isDark} />
 
-      {/* Papercut 2-frame violet/butter transition flash */}
+      {/* Papercut 2-frame violet flash on beat change */}
       {isBeatFlash ? (
-        <AbsoluteFill style={{ backgroundColor: theme.primary, opacity: 0.65, zIndex: 50 }} />
+        <AbsoluteFill style={{ backgroundColor: theme.primary, opacity: 0.6, zIndex: 50 }} />
       ) : null}
 
       {/* Top progress bar */}
