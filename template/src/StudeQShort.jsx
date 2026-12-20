@@ -23,22 +23,31 @@ const { fontFamily: bodyFont } = loadInter("normal", {
   subsets: ["latin"],
 });
 
-const DEFAULT_THEME = {
-  bg: "#0B0F19",
-  surface: "#111827",
-  primary: "#6366F1",
-  accent: "#D22836",
-  highlight: "#22D3EE",
-  text: "#F9FAFB",
-  muted: "#9CA3AF",
-  paper: "#F6F3EC",
-  paperInk: "#141414",
+// Academic Violet Studio — exact tokens from StudeQ-App (DESIGN.md / index.css / globals.css)
+export const STUDEQ_THEME = {
+  bg: "#fbfaf6",           // --bg-canvas (warm paper background)
+  surface: "#ffffff",      // --bg-surface (card surface)
+  surfaceMuted: "#f3efe6", // --bg-surface-muted
+  lavenderTint: "#efe9fd", // --bg-lavender-tint
+  butter: "#fff4cb",       // --bg-butter (inline marker highlight)
+  primary: "#7c3aed",      // --brand-violet
+  primaryHover: "#6d28d9",
+  primaryEdge: "#5b21b6",
+  inkHeading: "#1c1926",   // --ink-heading (also used for dark-grid Papercut contrast beats)
+  inkBody: "#3e3a47",      // --ink-body
+  inkMuted: "#686274",     // --ink-muted
+  borderSubtle: "#e9e4d9",
+  borderLavender: "#d9ccf8",
+  featureBlue: "#2563eb",
+  featureEmerald: "#059669",
+  featureAmber: "#d97706",
+  papercutRed: "#D22836",
 };
 
-const GridBackdrop = ({ isPaper, theme }) => {
-  const bg = isPaper ? theme.paper : theme.bg;
-  const line = isPaper ? "rgba(20,20,20,0.07)" : "rgba(255,255,255,0.06)";
-  const glow = isPaper ? "rgba(99,102,241,0.10)" : "rgba(34,211,238,0.16)";
+const GridBackdrop = ({ isDark, theme }) => {
+  const bg = isDark ? theme.inkHeading : theme.bg;
+  const line = isDark ? "rgba(239,233,253,0.08)" : "rgba(28,25,38,0.06)";
+  const glow = isDark ? "rgba(124,58,237,0.22)" : "rgba(124,58,237,0.12)";
   return (
     <AbsoluteFill style={{ backgroundColor: bg }}>
       <div
@@ -60,7 +69,7 @@ const GridBackdrop = ({ isPaper, theme }) => {
   );
 };
 
-const StockLayer = ({ src, opacity = 0.28 }) => {
+const StockLayer = ({ src, opacity = 0.22 }) => {
   const frame = useCurrentFrame();
   if (!src) return null;
   const isVideo = /\.(mp4|mov|webm)$/i.test(src);
@@ -87,14 +96,13 @@ const StockLayer = ({ src, opacity = 0.28 }) => {
   );
 };
 
-const WordCaptions = ({ words, theme, isPaper }) => {
+const WordCaptions = ({ words, theme, isDark }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
   if (!words || words.length === 0) return null;
 
-  // Group into 3-word windows for fast Shorts legibility
   const activeIdx = words.findIndex((w) => t >= w.start && t <= w.end + 0.15);
   if (activeIdx < 0) return null;
   const groupStart = Math.floor(activeIdx / 3) * 3;
@@ -106,7 +114,7 @@ const WordCaptions = ({ words, theme, isPaper }) => {
         position: "absolute",
         left: 64,
         right: 64,
-        bottom: 360,
+        bottom: 350,
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
@@ -122,19 +130,20 @@ const WordCaptions = ({ words, theme, isPaper }) => {
             style={{
               fontFamily: bodyFont,
               fontWeight: 800,
-              fontSize: isActive ? 64 : 56,
+              fontSize: isActive ? 62 : 54,
               lineHeight: 1.1,
-              padding: "8px 18px",
-              borderRadius: 14,
+              padding: "10px 20px",
+              borderRadius: 16,
               textTransform: "uppercase",
               letterSpacing: "-0.02em",
               backgroundColor: isActive
-                ? theme.accent
-                : isPaper
-                  ? "rgba(20,20,20,0.88)"
-                  : "rgba(17,24,39,0.88)",
-              color: "#FFFFFF",
-              boxShadow: "0 10px 28px rgba(0,0,0,0.32)",
+                ? theme.primary
+                : isDark
+                  ? theme.surface
+                  : theme.inkHeading,
+              color: isActive ? "#FFFFFF" : isDark ? theme.inkHeading : "#FFFFFF",
+              border: isActive ? `2px solid ${theme.butter}` : `2px solid ${theme.borderLavender}`,
+              boxShadow: "0 12px 30px rgba(28,25,38,0.24)",
               transform: isActive ? "scale(1.06)" : "scale(1)",
             }}
           >
@@ -157,7 +166,7 @@ export const StudeQShort = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const theme = { ...DEFAULT_THEME, ...(rawTheme || {}) };
+  const theme = { ...STUDEQ_THEME, ...(rawTheme || {}) };
   const beats = pkg?.beats || [
     { start_sec: 0, end_sec: 4, visual_type: "FACECAM", on_screen: pkg?.first_frame_text || "STOP REREADING" },
     { start_sec: 4, end_sec: 22, visual_type: "STOCK_AND_STAT", stat_big: "55%", on_screen: "Passive Study Trap" },
@@ -171,23 +180,22 @@ export const StudeQShort = ({
     beats.findIndex((b) => currentSec >= b.start_sec && currentSec < b.end_sec)
   );
   const activeBeat = beats[activeBeatIdx] || beats[beats.length - 1];
-  const isPaper = activeBeatIdx % 2 === 1;
+  // Alternate Warm Paper (#fbfaf6) and Dark Ink (#1c1926) Papercut polarity per beat
+  const isDark = activeBeatIdx % 2 === 1;
   const stockSrc = stockFiles.length > 0 ? stockFiles[activeBeatIdx % stockFiles.length] : "";
 
   const beatStartFrame = Math.round((activeBeat.start_sec || 0) * fps);
   const localFrame = Math.max(0, frame - beatStartFrame);
   const pop = spring({ frame: localFrame, fps, config: { damping: 13, stiffness: 180 } });
   const headlineBlur = interpolate(localFrame, [0, 8], [10, 0], { extrapolateRight: "clamp" });
-
-  // 2-frame Papercut bar flash on beat change
   const isBeatFlash = localFrame < 2 && frame > 2;
 
   return (
     <AbsoluteFill style={{ fontFamily: bodyFont }}>
-      <GridBackdrop isPaper={isPaper} theme={theme} />
-      <StockLayer src={stockSrc} opacity={isPaper ? 0.16 : 0.34} />
+      <GridBackdrop isDark={isDark} theme={theme} />
+      <StockLayer src={stockSrc} opacity={isDark ? 0.28 : 0.16} />
 
-      {/* Header Pill */}
+      {/* Header Pill Bar */}
       <div
         style={{
           position: "absolute",
@@ -202,23 +210,25 @@ export const StudeQShort = ({
       >
         <div
           style={{
-            padding: "10px 22px",
+            padding: "10px 24px",
             borderRadius: 999,
-            backgroundColor: isPaper ? theme.paperInk : "rgba(255,255,255,0.12)",
+            backgroundColor: theme.primary,
             color: "#FFFFFF",
             fontWeight: 700,
             fontSize: 28,
             letterSpacing: "0.04em",
+            boxShadow: `0 6px 20px rgba(124,58,237,0.35)`,
           }}
         >
-          STUDEQ.APP
+          STUDEQ
         </div>
         <div
           style={{
-            padding: "10px 18px",
+            padding: "10px 20px",
             borderRadius: 999,
-            border: `2px solid ${theme.primary}`,
-            color: isPaper ? theme.paperInk : theme.text,
+            backgroundColor: isDark ? "rgba(255,255,255,0.1)" : theme.lavenderTint,
+            border: `2px solid ${theme.borderLavender}`,
+            color: isDark ? "#FFFFFF" : theme.primaryHover,
             fontWeight: 700,
             fontSize: 24,
           }}
@@ -227,11 +237,11 @@ export const StudeQShort = ({
         </div>
       </div>
 
-      {/* Main Beat Card / Stat Hero */}
+      {/* Main Academic Violet Studio Card */}
       <div
         style={{
           position: "absolute",
-          top: 260,
+          top: 250,
           left: 72,
           right: 72,
           display: "flex",
@@ -247,13 +257,13 @@ export const StudeQShort = ({
           <div
             style={{
               fontFamily: displayFont,
-              fontSize: 210,
+              fontSize: 204,
               fontWeight: 700,
               lineHeight: 0.95,
-              color: theme.accent,
+              color: isDark ? theme.butter : theme.primary,
               fontVariantNumeric: "tabular-nums",
-              marginBottom: 24,
-              textShadow: isPaper ? "none" : "0 12px 40px rgba(210,40,54,0.35)",
+              marginBottom: 22,
+              textShadow: isDark ? "0 12px 36px rgba(124,58,237,0.45)" : "none",
             }}
           >
             {activeBeat.stat_big}
@@ -263,18 +273,27 @@ export const StudeQShort = ({
         <div
           style={{
             fontFamily: displayFont,
-            fontSize: 82,
+            fontSize: 78,
             fontWeight: 700,
             lineHeight: 1.08,
-            color: isPaper ? theme.paperInk : theme.text,
-            backgroundColor: isPaper ? "rgba(255,255,255,0.86)" : "rgba(17,24,39,0.78)",
-            border: `3px solid ${isPaper ? theme.paperInk : theme.primary}`,
+            color: theme.inkHeading,
+            backgroundColor: theme.surface,
+            border: `3px solid ${isDark ? theme.borderLavender : theme.borderStrong || "#d9d2c2"}`,
+            borderBottom: `8px solid ${theme.primary}`,
             borderRadius: 28,
-            padding: "32px 36px",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.28)",
+            padding: "32px 38px",
+            boxShadow: "0 20px 50px rgba(28,25,38,0.18)",
           }}
         >
-          {activeBeat.on_screen || pkg?.first_frame_text || "STUDY SMARTER"}
+          <span
+            style={{
+              backgroundColor: activeBeatIdx === 0 ? theme.butter : "transparent",
+              padding: activeBeatIdx === 0 ? "4px 12px" : 0,
+              borderRadius: 10,
+            }}
+          >
+            {activeBeat.on_screen || pkg?.first_frame_text || "STUDY SMARTER"}
+          </span>
         </div>
       </div>
 
@@ -284,14 +303,14 @@ export const StudeQShort = ({
           style={{
             position: "absolute",
             right: currentSec < 4 ? "50%" : 54,
-            bottom: currentSec < 4 ? 620 : 120,
+            bottom: currentSec < 4 ? 610 : 120,
             transform: currentSec < 4 ? "translateX(50%)" : "none",
             width: currentSec < 4 ? 460 : 220,
             height: currentSec < 4 ? 460 : 220,
             borderRadius: currentSec < 4 ? 36 : 999,
             overflow: "hidden",
-            border: `5px solid ${theme.highlight}`,
-            boxShadow: "0 18px 44px rgba(0,0,0,0.45)",
+            border: `5px solid ${theme.primary}`,
+            boxShadow: "0 18px 44px rgba(28,25,38,0.38)",
             zIndex: 25,
           }}
         >
@@ -303,14 +322,14 @@ export const StudeQShort = ({
         </div>
       ) : null}
 
-      <WordCaptions words={words} theme={theme} isPaper={isPaper} />
+      <WordCaptions words={words} theme={theme} isDark={isDark} />
 
-      {/* Papercut 2-frame transition bar flash */}
+      {/* Papercut 2-frame violet/butter transition flash */}
       {isBeatFlash ? (
-        <AbsoluteFill style={{ backgroundColor: theme.accent, opacity: 0.72, zIndex: 50 }} />
+        <AbsoluteFill style={{ backgroundColor: theme.primary, opacity: 0.65, zIndex: 50 }} />
       ) : null}
 
-      {/* Progress bar at very top */}
+      {/* Top progress bar */}
       <div
         style={{
           position: "absolute",
@@ -318,7 +337,7 @@ export const StudeQShort = ({
           left: 0,
           height: 10,
           width: `${(frame / Math.max(1, durationInFrames)) * 100}%`,
-          backgroundColor: theme.highlight,
+          backgroundColor: theme.primary,
           zIndex: 60,
         }}
       />
