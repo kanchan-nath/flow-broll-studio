@@ -1,0 +1,63 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderMedia, selectComposition } from "@remotion/renderer";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const templateDir = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(templateDir, "..");
+const specsPath = path.join(templateDir, "src", "remaining", "timeline_1_fixed_specs.json");
+const outDir = path.join(repoRoot, "batch_output", "Timeline_1_fixed", "track_a_broll");
+fs.mkdirSync(outDir, { recursive: true });
+
+const concurrencyArg = Number(process.argv.find((a) => a.startsWith("--concurrency="))?.split("=")[1] || 4);
+const specs = JSON.parse(fs.readFileSync(specsPath, "utf8"));
+const entryPoint = path.join(templateDir, "src", "index.jsx");
+
+console.log(`Loaded ${specs.length} Track A specs (concurrency=${concurrencyArg})`);
+const tBundle = Date.now();
+const serveUrl = await bundle({
+  entryPoint,
+  publicDir: path.join(templateDir, "public"),
+});
+console.log(`Bundled in ${((Date.now() - tBundle) / 1000).toFixed(1)}s`);
+
+const browser = await openBrowser("chrome");
+try {
+  let rendered = 0;
+  let skipped = 0;
+  const tStart = Date.now();
+  for (let i = 0; i < specs.length; i++) {
+    const spec = specs[i];
+    const outMp4 = path.join(outDir, spec.filename);
+    if (fs.existsSync(outMp4) && fs.statSync(outMp4).size > 10000) {
+      skipped++;
+      continue;
+    }
+    const t0 = Date.now();
+    const comp = await selectComposition({
+      serveUrl,
+      id: "RemainingBRoll",
+      inputProps: spec,
+      puppeteerInstance: browser,
+    });
+    await renderMedia({
+      composition: comp,
+      serveUrl,
+      codec: "h264",
+      outputLocation: outMp4,
+      inputProps: spec,
+      puppeteerInstance: browser,
+      concurrency: concurrencyArg,
+    });
+    rendered++;
+    const dt = ((Date.now() - t0) / 1000).toFixed(1);
+    const elapsed = ((Date.now() - tStart) / 1000).toFixed(0);
+    console.log(`[${i + 1}/${specs.length}] ${spec.filename} (${dt}s, elapsed ${elapsed}s)`);
+  }
+  console.log(`ALL DONE: rendered=${rendered}, skipped=${skipped}, total=${specs.length}`);
+} finally {
+  await browser.close({ silent: true });
+}
