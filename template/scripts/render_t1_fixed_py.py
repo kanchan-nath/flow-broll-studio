@@ -695,7 +695,18 @@ def main():
     t_start = time.time()
     print(f"Rendering {len(specs)} Track A MP4 clips (1920x1080, 30fps, H.264 + synced BGM+SFX)...")
     done = 0
-    with ProcessPoolExecutor(max_workers=6) as ex:
+    # Pre-warm background cache before launching threads
+    for st, bm in [
+        ("Editorial_Kinetic_Grid", "default"),
+        ("Reel_Kinetic_Cream_Black", "black"),
+        ("Reel_Kinetic_Cream_Black", "default"),
+        ("Light_Flat_Kinetic", "default"),
+        ("Gray_Collage", "default"),
+        ("Offwhite_Collage", "default"),
+        ("Mono_Paper_Explainer", "default"),
+    ]:
+        get_background(st, bm)
+    with ThreadPoolExecutor(max_workers=4) as ex:
         futs = [ex.submit(render_one_clip, s) for s in specs]
         for fut in as_completed(futs):
             cid, fname, dt, status = fut.result()
